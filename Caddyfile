@@ -1,0 +1,31 @@
+# O Caddy pede e renova o certificado do Let's Encrypt sozinho - a unica
+# exigencia e o DNS de {$DOMAIN} ja apontar pro IP da VM e as portas 80/443
+# estarem abertas.
+{
+	email {$ACME_EMAIL}
+}
+
+{$DOMAIN} {
+	encode gzip
+
+	# O painel usa SSE (/api/calls/stream): sem desligar o buffer o navegador
+	# nao recebe os eventos em tempo real, so em blocos.
+	reverse_proxy app:8080 {
+		flush_interval -1
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "no-referrer"
+	}
+
+	log {
+		output file /data/access.log {
+			roll_size 10mb
+			roll_keep 5
+		}
+	}
+}
+o0o

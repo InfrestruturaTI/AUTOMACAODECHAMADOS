@@ -1,0 +1,64 @@
+# Hub de Atendimento - sobe SEPARADO da automacao de grupos da raiz.
+#
+#   docker compose up -d --build
+#
+# O WAHA nao esta aqui de proposito: quem o sobe e o compose da raiz, e os dois
+# sistemas dividem a mesma sessao de WhatsApp. Ver README > "Como os dois
+# sistemas convivem".
+#
+# Nao ha Redis. Ele existiria pra sincronizar WebSocket entre varias instancias
+# da API; com uma instancia so, o Socket.io em memoria resolve e o Redis seria
+# mais um container pra manter de pe sem ganho nenhum.
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?defina POSTGRES_USER no .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?defina POSTGRES_PASSWORD no .env}
+      POSTGRES_DB: ${POSTGRES_DB:?defina POSTGRES_DB no .env}
+    ports:
+      # So em 127.0.0.1: o banco guarda o historico de conversa dos clientes,
+      # nunca deve ficar alcancavel pela rede.
+      - "127.0.0.1:${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - hub-db:/var/lib/postgresql/data
+      # Roda sozinho no primeiro boot (so com o volume vazio).
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      # Contexto na raiz do hub/ pra imagem levar tambem o db/schema.sql.
+      context: .
+      dockerfile: api/Dockerfile
+    restart: unless-stopped
+    ports:
+      - "${API_PORT:-4000}:4000"
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+    extra_hosts:
+      # Em Docker Desktop host.docker.internal ja existe; em Linux nao. Esta
+      # linha faz o nome resolver nos dois, que e como a API fala com o WAHA
+      # do outro projeto compose.
+      - "host.docker.internal:host-gateway"
+    volumes:
+      # Midia recebida e enviada. Fica em volume pra sobreviver ao rebuild.
+      - hub-media:/app/media
+      # A interface, servida pela propria API em "/". E a MESMA build da
+      # extensao: montada (e nao copiada pra imagem) pra um `npm run build`
+      # valer na hora, sem reconstruir o container.
+      - ./extension/dist:/app/web:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  hub-db:
+  hub-media:

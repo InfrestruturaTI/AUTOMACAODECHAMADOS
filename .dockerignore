@@ -1,0 +1,15 @@
+node_modules
+frontend/node_modules
+frontend/dist
+.env
+npm-debug.log
+data
+# Build local do painel - a imagem gera o seu proprio public/ no Dockerfile.
+public
+
+
+
+
+
+
+

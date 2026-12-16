@@ -1,0 +1,73 @@
+# Ambiente local (maquina de desenvolvimento). Para a VM, use:
+#   docker compose -f docker-compose.prod.yml up -d
+services:
+  waha:
+    image: devlikeapro/waha
+    restart: unless-stopped
+    # So 127.0.0.1: o dashboard e o Swagger do WAHA dao controle total da conta
+    # de WhatsApp, entao nunca devem ficar abertos na rede. Acesso de fora e
+    # sempre por tunel SSH.
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      # O webhook NAO e configurado por env aqui: WHATSAPP_HOOK_URL nao suporta
+      # customHeaders, e sem o header X-Webhook-Secret o app rejeita tudo com
+      # 401. O webhook fica na config da sessao (ver DEPLOY.md > "Webhook da
+      # sessao"), que persiste no volume waha-sessions.
+      WAHA_API_KEY: ${WAHA_API_KEY:?defina WAHA_API_KEY no .env}
+      WAHA_DASHBOARD_USERNAME: ${WAHA_DASHBOARD_USERNAME:?defina WAHA_DASHBOARD_USERNAME no .env}
+      WAHA_DASHBOARD_PASSWORD: ${WAHA_DASHBOARD_PASSWORD:?defina WAHA_DASHBOARD_PASSWORD no .env}
+      WHATSAPP_SWAGGER_USERNAME: ${WAHA_DASHBOARD_USERNAME}
+      WHATSAPP_SWAGGER_PASSWORD: ${WAHA_DASHBOARD_PASSWORD}
+    volumes:
+      - waha-sessions:/app/.sessions
+
+  app:
+    build: .
+    restart: unless-stopped
+    ports:
+      # A 80 existe pra dar pra digitar so "http://<ip-da-maquina>" no navegador,
+      # sem porta. Esquecer o ":8080" era o erro mais comum ao acessar de outro
+      # PC da rede - sem a porta o navegador vai pra 80 e nao achava nada.
+      - "80:8080"
+      - "8080:8080"
+    env_file:
+      - .env
+    volumes:
+      - app-data:/app/data
+    depends_on:
+      - waha
+
+  pausafast-monitor:
+    build:
+      context: ${PAUSAFAST_REPO:-../automa-o-apis-delivery}
+      dockerfile: Dockerfile.monitor
+    container_name: pausafast-monitor
+    restart: unless-stopped
+    env_file:
+      # .env do PausaFast (Supabase, iFood, 99Food, números dos avisos). Nunca vai pro git.
+      - ${PAUSAFAST_REPO:-../automa-o-apis-delivery}/.env
+    environment:
+      ALERTA_WHATSAPP_PROVEDOR: waha
+      WAHA_URL: http://waha:3000
+      WAHA_API_KEY: ${WAHA_API_KEY}
+      WAHA_SESSION: ${WAHA_SESSION:-PAUSAFAST}
+      TZ: America/Sao_Paulo
+      # So o 99 opera hoje. Sem isto o monitor ainda faria o polling de pedidos
+      # do iFood a cada 30s para uma loja que e so de integracao.
+      MONITOR_PLATAFORMAS: 99food
+      # MONITOR_STATUS_POR_CICLO fica no default (0 = todas as lojas por ciclo):
+      # desde ed1c54b o `shop_detail` tem cache de 55s e, se o 99 bloquear,
+      # devolve o ultimo detalhe de ate 10min. Espacar aqui so atrasaria a
+      # deteccao sem ganho nenhum.
+    depends_on:
+      - waha
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  waha-sessions:
+  app-data:

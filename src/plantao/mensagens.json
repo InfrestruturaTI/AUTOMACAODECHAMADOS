@@ -1,0 +1,62 @@
+{
+  "_origem": "Textos extraidos de enviar_tudo_10h.py e encerramento_plantao.py (Desktop), sem alteracao. {responsaveis} e substituido no envio.",
+  "abertura": {
+    "plantao": [
+      "🟢 BOM DIA! PLANTÃO ABERTO\n\nSistema: Cajupar\nResponsável: {responsaveis}\nHorário de atendimento: 10h às 22h\n\nDurante o plantão, qualquer ocorrência ou necessidade de suporte poderá ser encaminhada normalmente.\n\n📌 Lembretes importantes:\n\n🖨️ Realizar os testes de impressão em todas as impressoras.\n📱 Reiniciar o aplicativo dos tablets e realizar a recarga das imagens.\n⚠️ Conferir as rupturas e informar os itens que deverão ser pausados.\n✅ Caso não haja retorno da unidade, entenderemos que **não existem itens em ruptura** e todos permanecerão disponíveis (sem pausas).\n\nDesejamos a todos um excelente trabalho! 🚀",
+      "🟢 PLANTÃO INICIADO | EMPRESAS MULT\n\n📅 Status: Em atendimento\n👤 Responsável: {responsaveis}\n🕙 Horário: 10h às 22h\n\n‼️ Lembretes do dia:\n⚠️ Realizar testes nas impressoras\n⚠️ Reiniciar app do Tablet, fixar na tela e recarregar imagens\n⚠️ Verificar rupturas e informar itens a pausar\n⚠️ Sem retorno = todos os itens serao despausados\n\nEstamos a disposicao. Bom trabalho!\nTI & Infra | Cajupar",
+      "🚨 **Bom dia! Plantão iniciado** 🟢\n\n👥 **Responsáveis:** {responsaveis}\n🕙 **Horário de atendimento:** 10h às 22h\n🏢 **Sistema:** Empresas Mult\n\nEstamos à disposição para prestar suporte durante todo o período de atendimento. Em caso de qualquer necessidade, entrem em contato conosco.\n\n\n‼️ Atencao aos lembretes:\n⚠️ Teste de impressoras\n⚠️ Reiniciar app do Tablet, fixar na tela e recarregar imagens\n⚠️ Responder com os itens a pausar\n⚠️ Sem retorno = despausa geral automatica\n\nQualquer duvida, estamos aqui!\nTI & Infra | Cajupar"
+    ],
+    "tablets": [
+      "📲 Lembrete: contagem de tablets\nO envio diario e obrigatorio em todos os turnos.\n\n⏰ Horarios:\n🕐 Almoco: 11:00\n🕔 Jantar: 17:00\n\n📝 Formato obrigatorio:\nNome da Loja: Quantidade\nExemplo: NZ AS: 22\n\nContamos com todos para manter o controle atualizado!\nTI & Infra | Cajupar",
+      "📲 Atencao — envio de tablets\nLembramos que a contagem deve ser enviada todos os dias nos dois turnos.\n\n⏰ Almoco: 11:00 | Jantar: 17:00\n\n✅ Use sempre o formato:\nNome da Loja: Quantidade\nExemplo: NZ AS: 22\n\nA sua colaboracao e essencial para evitar divergencias no sistema.\nTI & Infra | Cajupar",
+      "📲 Contagem de tablets — envio obrigatorio\nTodos os dias, todos os turnos, sem excecao.\n\n🕐 Almoco: 11:00\n🕔 Jantar: 17:00\n\n📝 Formato:\nNome da Loja: Quantidade\nExemplo: NZ AS: 22\n\nMantenha o controle em dia. Obrigado!\nTI & Infra | Cajupar"
+    ],
+    "pausas": [
+      "⚠️ ATENCAO — Verificacao de Rupturas\nEquipe, a despausa geral sera realizada em breve nos sistemas (Tablets e PED+).\n\nAinda nao recebemos o informativo de rupturas da sua unidade. Pedimos que verifiquem o estoque agora e respondam esta mensagem com os itens a pausar.\n\n❌ Sem retorno = todos os itens serao despausados automaticamente.\nIsso pode gerar pedidos de produtos sem estoque e reclamacoes de clientes.\n\nAguardamos retorno imediato!\nTI & Infra | Cajupar",
+      "⚠️ Acao necessaria — Rupturas e Pausas\nBoa tarde, equipe!\n\nVamos realizar a despausa geral nos sistemas (Tablets e PED+) e ainda nao recebemos o retorno de rupturas da sua unidade.\n\nPor favor, confiram o estoque agora e nos enviem os itens que precisam ser pausados respondendo esta mensagem.\n\n❌ Sem resposta = despausa total automatica.\n\nContem com a gente!\nTI & Infra | Cajupar",
+      "⚠️ Verificacao urgente de estoque\nEquipe, antes da despausa geral nos sistemas (Tablets e PED+), precisamos do retorno de rupturas da sua unidade.\n\nConfiram os itens em falta e respondam esta mensagem com o que deve ser pausado.\n\n❌ Nao recebendo retorno, todos os itens serao despausados.\n\nAguardamos!\nTI & Infra | Cajupar"
+    ]
+  },
+  "encerramento": [
+    "Boa noite! Informamos que o suporte de TI encerrou o atendimento às *22h00*.\n\nPara suporte fora do horário, entre em contato com a *Colibri*:\n📞 *+55 61 3536-5800*\n(atendimento até *00h00*)\n\nRetornaremos normalmente no próximo horário de plantão.\n\nObrigado! 🙏",
+    "Boa noite! O plantão de TI foi encerrado às *22h00*.\n\nQualquer urgência fora do horário, acione a *Colibri*:\n📞 *+55 61 3536-5800*\n(suporte da Colibri encerra às *00h00*)\n\nEstamos de volta no próximo plantão. Obrigado! 🙏",
+    "Boa noite! Encerramos o suporte de TI por hoje às *22h00*.\n\nPara demandas fora do horário, o contato é a *Colibri*:\n📞 *+55 61 3536-5800*\n(disponível até *00h00*)\n\nAté o próximo plantão! 🙏",
+    "Boa noite! O atendimento do suporte de TI foi finalizado às *22h00*.\n\nEm caso de urgência, entre em contato com a *Colibri*:\n📞 *+55 61 3536-5800*\n(encerra às *00h00*)\n\nRetornaremos no próximo horário. Obrigado! 🙏"
+  ],
+  "grupos": {
+    "plantao": [
+      "120363406820480222@g.us",
+      "120363406851497488@g.us",
+      "120363406011550758@g.us",
+      "120363405638506164@g.us",
+      "120363405161046156@g.us",
+      "120363423175872347@g.us",
+      "120363408560633233@g.us",
+      "120363426214294240@g.us",
+      "120363422437023830@g.us",
+      "120363424339619535@g.us",
+      "120363404956901066@g.us",
+      "556193140500-1607961517@g.us",
+      "120363408285063413@g.us",
+      "120363426360286481@g.us",
+      "120363422904190895@g.us",
+      "120363431744763723@g.us",
+      "120363414415766547@g.us",
+      "120363413707052584@g.us"
+    ],
+    "tablets": [
+      "120363404777287601@g.us",
+      "120363420161143733@g.us",
+      "120363407371345394@g.us",
+      "120363405490973686@g.us",
+      "120363403971533150@g.us",
+      "120363424267224668@g.us",
+      "120363422437023830@g.us",
+      "120363404956901066@g.us",
+      "556193140500-1607961517@g.us",
+      "120363422904190895@g.us",
+      "120363431744763723@g.us",
+      "120363414415766547@g.us"
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+node_modules/
+dist/
+/public/
+data/
+media/
+.env
+.env.*
+!.env.example
+.vercel/
+*.log
+*log_chamadas*.txt
+*.mp4
+*.zip
+rollback-waha*.json
+webhook-config*.json
+backups/
+saida-tablets/

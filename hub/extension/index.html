@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <!--
+      viewport-fit=cover        deixa a app ir ate as bordas no ecra com entalhe;
+                                o recorte fica por conta dos `safe-area-inset`.
+      interactive-widget=...    o teclado ENCOLHE o conteudo em vez de empurrar
+                                a app para cima. Sem isto a barra de escrever
+                                sobe fora do ecra justamente quando se escreve.
+    -->
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content"
+    />
+    <title>Atendimento Caju</title>
+    <link rel="icon" href="/icon128.png" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

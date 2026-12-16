@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-slate-50 font-sans text-slate-900 antialiased dark:bg-night-950 dark:text-slate-100;
+  }
+
+  /* Aurora de fundo: duas manchas fixas que dao profundidade sem atrapalhar a
+     leitura da tabela. Fica no ::before do body pra nao criar div extra. */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(900px 480px at 12% -8%, rgb(99 102 241 / 0.14), transparent 70%),
+      radial-gradient(760px 420px at 92% 0%, rgb(20 184 166 / 0.1), transparent 70%);
+  }
+
+  .dark body::before {
+    background:
+      radial-gradient(900px 480px at 12% -8%, rgb(99 102 241 / 0.2), transparent 70%),
+      radial-gradient(760px 420px at 92% 0%, rgb(20 184 166 / 0.12), transparent 70%),
+      radial-gradient(600px 400px at 50% 110%, rgb(139 92 246 / 0.1), transparent 70%);
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-brand-500/60 ring-offset-2 ring-offset-slate-50 dark:ring-offset-night-950;
+  }
+}
+
+@layer components {
+  /* Superficie padrao de card/painel - vidro leve no claro, vidro fumee no
+     escuro. Usar isto em vez de repetir bg+border+shadow em cada arquivo. */
+  .surface {
+    @apply rounded-2xl border border-slate-200/80 bg-white/80 shadow-card backdrop-blur-xl dark:border-white/10 dark:bg-white/[.04];
+  }
+
+  .surface-muted {
+    @apply rounded-2xl border border-slate-200/70 bg-slate-100/60 dark:border-white/5 dark:bg-white/[.02];
+  }
+
+  /* Faixa de brilho que atravessa os skeletons de carregamento. */
+  .shimmer::after {
+    content: '';
+    @apply absolute inset-0 -translate-x-full animate-shimmer bg-gradient-to-r from-transparent via-white/25 to-transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: rgba(100, 116, 139, 0.35);
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(100, 116, 139, 0.6);
+}

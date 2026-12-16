@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Atendimento Caju",
+  "version": "1.0.0",
+  "description": "Painel de atendimento integrado via WhatsApp",
+  "permissions": ["sidePanel", "storage", "notifications"],
+  "host_permissions": [
+    "http://localhost:4400/*",
+    "http://127.0.0.1:4400/*",
+    "https://*.ts.net/*",
+    "https://*.trycloudflare.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "side_panel": {
+    "default_path": "index.html"
+  },
+  "action": {
+    "default_title": "Abrir Atendimento Caju"
+  },
+  "icons": {
+    "128": "icon128.png"
+  }
+}

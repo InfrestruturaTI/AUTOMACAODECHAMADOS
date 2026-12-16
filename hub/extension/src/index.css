@@ -1,0 +1,287 @@
+/**
+ * Fontes do design, auto-hospedadas.
+ *
+ * O design carrega Archivo e JetBrains Mono do Google Fonts, mas o CSP do
+ * Manifest V3 bloqueia qualquer recurso externo - no Side Panel a fonte
+ * simplesmente não chegaria. Os pacotes @fontsource trazem os .woff2 para
+ * dentro do bundle, o que funciona na extensão e no site.
+ */
+@import '@fontsource/archivo/400.css';
+@import '@fontsource/archivo/500.css';
+@import '@fontsource/archivo/600.css';
+@import '@fontsource/archivo/700.css';
+@import '@fontsource/archivo/800.css';
+@import '@fontsource/jetbrains-mono/500.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/**
+ * Tokens por PAPEL, não por cor. Os valores escuros são os do design
+ * "Atendimento Caju"; o modo claro é derivado, porque o design é escuro e
+ * não especifica um claro.
+ *
+ * Fonte de verdade: design/tokens.json. Contraste verificado com
+ * `python contrast.py tokens.json` - zero falhas em WCAG AA.
+ */
+@layer base {
+  :root {
+    --bg: #f7f8fa;
+    --surface: #ffffff;
+    --surface-2: #eef0f4;
+    --rail: #f0f1f4;
+    --border: #dfe3e9;
+    --border-input: #7b8595;
+    --text: #13171d;
+    --text-muted: #5a6473;
+    --accent: #c4461f;
+    --accent-soft: #ff8a2a;
+    --on-accent: #ffffff;
+    --danger: #c02626;
+    --success: #157a4d;
+    --warning: #8a5a00;
+    /* Visto azul do WhatsApp. NÃO é o mesmo tom do modo escuro: o azul
+       original (#53bdeb) reprova o contraste de 3:1 contra a bolha
+       verde-clara daqui (1.92:1) - ver design/tokens.json > _about_whatsapp. */
+    --read-receipt: #0f6e99;
+
+    /* Cores reais do WhatsApp, só nestes papéis - são os únicos que a
+       conversa usa para se parecer com o app de verdade. O resto da app
+       (accent, rail, botões) continua laranja da Cajupar. */
+    --chat-bar: #f0f2f5;
+    --chat-bg: #efeae2;
+    --bubble-in: #ffffff;
+    --bubble-out: #d9fdd3;
+    --bubble-out-text: #111b21;
+
+    /* Gradiente da marca - logo, botão Assumir, selo de não lidas. */
+    --grad-caju: linear-gradient(140deg, #ffb547, #ff7a1a 55%, #e8401c);
+
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+    --radius-xl: 18px;
+    --shadow-card: 0 1px 0 rgba(0, 0, 0, 0.08);
+    --shadow-pop: 0 12px 32px rgba(16, 24, 40, 0.16);
+    --shadow-accent: 0 6px 20px -8px rgba(255, 122, 26, 0.7);
+    --motion-fast: 120ms;
+    --motion-base: 200ms;
+    --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      /* Valores exatos do design. */
+      --bg: #0a0a0a;
+      --surface: #0f0f0f;
+      --surface-2: #181716;
+      --rail: #070707;
+      --border: rgba(255, 255, 255, 0.05);
+      /* O design usa rgba(255,255,255,.1) aqui, que dá 1.74:1 e reprova
+         no mínimo de 3:1 da WCAG para contorno de campo. Este é o único
+         desvio da paleta: 3.45:1, mantendo o tom quente. */
+      --border-input: #6b6560;
+      --text: #f4efea;
+      --text-muted: #9a938c;
+      --accent: #ff8a2a;
+      --accent-soft: #ffb547;
+      --on-accent: #140a04;
+      --danger: #ff6b4a;
+      --success: #7be5a8;
+      --warning: #ffc25a;
+      --read-receipt: #53bdeb;
+
+      --chat-bar: #202c33;
+      --chat-bg: #0b141a;
+      --bubble-in: #202c33;
+      --bubble-out: #005c4b;
+      --bubble-out-text: #e9edef;
+
+      --shadow-card: 0 1px 0 rgba(0, 0, 0, 0.4);
+      --shadow-pop: 0 12px 32px rgba(0, 0, 0, 0.55);
+    }
+  }
+
+  /**
+   * `100dvh` e nao `100%`/`100vh`.
+   *
+   * No telemovel o `100vh` mede a janela com a barra de endereco RECOLHIDA,
+   * entao a app fica mais alta que o ecra e o fim dela - a barra de escrever -
+   * passa a vida escondida por baixo do browser. `dvh` acompanha a barra a
+   * aparecer e a sumir. O `100%` fica como recuo para quem nao tem `dvh`.
+   */
+  html,
+  body,
+  #root {
+    height: 100%;
+    height: 100dvh;
+  }
+
+  body {
+    @apply bg-bg text-text antialiased;
+    font-family: Archivo, 'Segoe UI', system-ui, -apple-system, sans-serif;
+    font-size: 14px;
+    line-height: 21px;
+    overflow-x: hidden;
+    /* O ecra inteiro e painel e lista com scroll proprio; deixar o body
+       tambem saltar da aquele efeito de "a pagina toda abana" ao arrastar
+       no fim de uma conversa. */
+    overscroll-behavior-y: none;
+  }
+
+  /**
+   * Zoom automatico do iOS ao focar um campo.
+   *
+   * O Safari aproxima a pagina sempre que o campo tem menos de 16px, e depois
+   * nao volta atras - a pessoa escreve uma mensagem e fica com a interface
+   * ampliada e torta. Por isso 16px em todos os campos no telemovel; a partir
+   * do `sm` volta ao tamanho do design.
+   */
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
+
+  @media (min-width: 640px) {
+    input,
+    textarea,
+    select {
+      font-size: 14px;
+    }
+  }
+
+  /**
+   * Movimento por omissão em tudo o que é clicável. Antes cada componente
+   * decidia (ou esquecia) a sua transição, e metade da interface mudava de
+   * estado com um corte seco.
+   */
+  button,
+  a,
+  input,
+  textarea,
+  select,
+  [role='button'] {
+    transition:
+      background-color var(--motion-fast) var(--ease),
+      border-color var(--motion-fast) var(--ease),
+      color var(--motion-fast) var(--ease),
+      opacity var(--motion-fast) var(--ease),
+      transform var(--motion-fast) var(--ease),
+      box-shadow var(--motion-fast) var(--ease);
+  }
+
+  button:not(:disabled):active,
+  [role='button']:not(:disabled):active {
+    transform: scale(0.97);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+  }
+}
+
+@layer components {
+  /**
+   * Alvo tocavel minimo.
+   *
+   * Os botoes de icone da interface tinham ~29px (`p-1.5` com um icone de
+   * 17px). O minimo das diretrizes de iOS e Android e 44px, e abaixo disso
+   * errar o alvo com o polegar deixa de ser excepcao - voltar da conversa e
+   * arquivar ficam encostados um ao outro no cabecalho.
+   *
+   * So cresce a AREA de toque: o icone e o `padding` ficam como estao, entao
+   * nada muda visualmente. A partir do `lg`, onde ha rato, volta ao tamanho
+   * original para nao abrir buracos no cabecalho.
+   */
+  .toque {
+    @apply inline-flex items-center justify-center;
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  @media (min-width: 1024px) {
+    .toque {
+      min-height: 0;
+      min-width: 0;
+    }
+  }
+
+  /* Bloco cinzento com brilho a passar, enquanto a lista carrega. */
+  .skeleton {
+    @apply relative overflow-hidden rounded-md bg-surface-2;
+  }
+
+  .skeleton::after {
+    content: '';
+    @apply absolute inset-0 -translate-x-full animate-shimmer;
+    background-image: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in srgb, var(--text) 7%, transparent),
+      transparent
+    );
+  }
+
+  /**
+   * Papel de parede da conversa. O design oferece três: brilho (duas manchas
+   * nos cantos), pontilhado e liso. Guardado na escolha do utilizador.
+   */
+  .tela-conversa {
+    background-color: var(--chat-bg);
+  }
+
+  .tela-conversa[data-papel='glow']::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(60% 50% at 100% 0%, rgba(255, 122, 26, 0.1), transparent 70%),
+      radial-gradient(50% 40% at 0% 100%, rgba(232, 64, 28, 0.07), transparent 70%);
+  }
+
+  .tela-conversa[data-papel='pontilhado']::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: radial-gradient(color-mix(in srgb, var(--text) 6%, transparent) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  /* Rótulo de secção do painel de detalhes: maiúsculas bem espaçadas. */
+  .rotulo-seccao {
+    @apply text-[10.5px] font-bold uppercase text-muted;
+    letter-spacing: 0.28em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: color-mix(in srgb, var(--text) 10%, transparent);
+  border-radius: 8px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: color-mix(in srgb, var(--text) 20%, transparent);
+}

@@ -1,0 +1,71 @@
+# Producao (VM Oracle Cloud). Diferencas em relacao ao compose local:
+#   - Caddy na frente, com HTTPS automatico (Let's Encrypt)
+#   - o app NAO expoe porta no host: so o Caddy fala com ele
+#   - limites de memoria, pro WAHA nao derrubar a VM se vazar memoria
+#
+#   docker compose -f docker-compose.prod.yml up -d --build
+services:
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMAIN: ${DOMAIN:?defina DOMAIN no .env}
+      ACME_EMAIL: ${ACME_EMAIL:?defina ACME_EMAIL no .env}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      - app
+
+  waha:
+    image: devlikeapro/waha
+    restart: unless-stopped
+    # Sem publicar porta: o WAHA e alcancado so pela rede interna do compose.
+    # Para abrir o dashboard dele, use tunel SSH (ver DEPLOY.md).
+    expose:
+      - "3000"
+    environment:
+      # O webhook NAO e configurado por env aqui: WHATSAPP_HOOK_URL nao suporta
+      # customHeaders, e sem o header X-Webhook-Secret o app rejeita tudo com
+      # 401. O webhook fica na config da sessao (ver DEPLOY.md > "Webhook da
+      # sessao"), que persiste no volume waha-sessions.
+      WAHA_API_KEY: ${WAHA_API_KEY:?defina WAHA_API_KEY no .env}
+      WAHA_DASHBOARD_USERNAME: ${WAHA_DASHBOARD_USERNAME:?defina WAHA_DASHBOARD_USERNAME no .env}
+      WAHA_DASHBOARD_PASSWORD: ${WAHA_DASHBOARD_PASSWORD:?defina WAHA_DASHBOARD_PASSWORD no .env}
+      WHATSAPP_SWAGGER_USERNAME: ${WAHA_DASHBOARD_USERNAME}
+      WHATSAPP_SWAGGER_PASSWORD: ${WAHA_DASHBOARD_PASSWORD}
+    volumes:
+      - waha-sessions:/app/.sessions
+    deploy:
+      resources:
+        limits:
+          memory: 2g
+
+  app:
+    build: .
+    restart: unless-stopped
+    expose:
+      - "8080"
+    env_file:
+      - .env
+    environment:
+      # Em producao o cookie de sessao sempre vai por HTTPS.
+      COOKIE_SECURE: "true"
+    volumes:
+      - app-data:/app/data
+    depends_on:
+      - waha
+    deploy:
+      resources:
+        limits:
+          memory: 512m
+
+volumes:
+  waha-sessions:
+  app-data:
+  caddy-data:
+  caddy-config:
